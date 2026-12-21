@@ -1,7 +1,7 @@
 import type { ChatMessage, Theme } from "@/types";
 
-const HISTORY_KEY = "rudra-chat-history";
-const THEME_KEY = "rudra-chat-theme";
+const HISTORY_KEY = "legend-ai-history";
+const THEME_KEY = "legend-ai-theme";
 
 /** Keep the transcript bounded so localStorage never fills up. */
 const MAX_PERSISTED_MESSAGES = 60;
