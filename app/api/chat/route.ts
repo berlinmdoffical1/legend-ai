@@ -116,7 +116,7 @@ export async function POST(req: Request) {
     model: modelId,
     fellBackFrom,
     allUnavailable,
-  } = await pickAvailableModel(requestedModel, resolveFallbacks(requestedModel), {
+  } = baseURL.includes("kilo.ai") ? { model: requestedModel, fellBackFrom: undefined, allUnavailable: false } : await pickAvailableModel(requestedModel, resolveFallbacks(requestedModel), {
     baseURL,
     apiKey,
     headers: attributionHeaders,
