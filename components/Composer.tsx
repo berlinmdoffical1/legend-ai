@@ -45,39 +45,38 @@ export function Composer({ value, onChange, onSubmit, onStop, isLoading }: Compo
             className="composer-input"
             rows={1}
             value={value}
-            placeholder="Message Rudra Chatbot..."
+            placeholder="Message LEGEND AI..."
             aria-label="Message"
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
           />
-
           {/* Decorative watermark — never intercepts pointer events. */}
           <span className="watermark" aria-hidden="true">
-            Built with Rudra
+            Owner: BERLIN_MD
           </span>
-
           <button
             type="button"
             className={`send-btn${isLoading ? " hidden" : ""}`}
             onClick={onSubmit}
             disabled={!canSend}
-            title="Send"
             aria-label="Send message"
+            title="Send message"
           >
             <SendIcon />
           </button>
-
           <button
             type="button"
             className={`stop-btn${isLoading ? "" : " hidden"}`}
             onClick={onStop}
-            title="Stop generating"
             aria-label="Stop generating"
+            title="Stop generating"
           >
             <StopIcon />
           </button>
         </div>
-        <div className="hint">Enter to send · Shift + Enter for new line</div>
+        <p className="composer-hint">
+          LEGEND AI · Owner: BERLIN_MD · AI can make mistakes. Verify important information.
+        </p>
       </div>
     </footer>
   );
