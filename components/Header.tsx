@@ -21,8 +21,8 @@ export function Header({ model, onModelChange, theme, onToggleTheme, onClear, ca
           <SparkIcon />
         </div>
         <div>
-          <div className="brand-name">Rudra Chatbot</div>
-          <div className="brand-sub">Powered by OpenRouter</div>
+          <div className="brand-name">LEGEND AI</div>
+          <div className="brand-sub">Owner: BERLIN_MD</div>
         </div>
       </div>
 
