@@ -99,7 +99,7 @@ export async function POST(req: Request) {
   const requestedModel = resolveModel(payload.model);
   const system = resolveSystemPrompt(payload.system);
 
-  const attributionHeaders: Record<string, string> = { Authorization: "", "X-KILOCODE-EDITORNAME": "LEGEND AI", "X-KILOCODE-ORGANIZATIONID": "personal", "X-Title": "LEGEND AI",
+  const attributionHeaders: Record<string, string> = { "X-Title": "LEGEND AI",
     ...(process.env.OPENROUTER_SITE_URL ? { "HTTP-Referer": process.env.OPENROUTER_SITE_URL } : {}),
     ...(process.env.OPENROUTER_SITE_NAME ? { "X-Title": process.env.OPENROUTER_SITE_NAME } : {}),
   };
@@ -116,7 +116,7 @@ export async function POST(req: Request) {
     model: modelId,
     fellBackFrom,
     allUnavailable,
-  } = baseURL.includes("kilo.ai") ? { model: requestedModel, fellBackFrom: undefined, allUnavailable: false } : await pickAvailableModel(requestedModel, resolveFallbacks(requestedModel), {
+  } = baseURL.includes("generativelanguage.googleapis.com") ? { model: requestedModel, fellBackFrom: undefined, allUnavailable: false } : await pickAvailableModel(requestedModel, resolveFallbacks(requestedModel), {
     baseURL,
     apiKey,
     headers: attributionHeaders,
