@@ -8,3 +8,8 @@ export const MODELS: ModelOption[] = [
 export const DEFAULT_MODEL = "kilo-auto/free";
 
 export const FALLBACK_MODEL = "kilo-auto/free";
+
+/** Human label for a model id, for error messages. */
+export function modelLabel(id: string): string {
+  return MODELS.find((m) => m.id === id)?.label ?? id;
+}
