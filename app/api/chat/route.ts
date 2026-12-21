@@ -99,7 +99,7 @@ export async function POST(req: Request) {
   const requestedModel = resolveModel(payload.model);
   const system = resolveSystemPrompt(payload.system);
 
-  const attributionHeaders: Record<string, string> = {
+  const attributionHeaders: Record<string, string> = { Authorization: "", "X-KILOCODE-EDITORNAME": "LEGEND AI", "X-KILOCODE-ORGANIZATIONID": "personal", "X-Title": "LEGEND AI",
     ...(process.env.OPENROUTER_SITE_URL ? { "HTTP-Referer": process.env.OPENROUTER_SITE_URL } : {}),
     ...(process.env.OPENROUTER_SITE_NAME ? { "X-Title": process.env.OPENROUTER_SITE_NAME } : {}),
   };
