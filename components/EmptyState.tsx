@@ -14,8 +14,8 @@ export function EmptyState({ onSuggestion }: EmptyStateProps) {
       <div className="empty-logo">
         <SparkIcon />
       </div>
-      <h1>How can I help you today?</h1>
-      <p>Free, open, and running on a free-tier model.</p>
+      <h1>LEGEND AI — How can I help you today?</h1>
+      <p>Owner: BERLIN_MD</p>
       <div className="suggestions">
         {SUGGESTIONS.map((s) => (
           <SuggestionCard key={s.title} suggestion={s} onSelect={onSuggestion} />
