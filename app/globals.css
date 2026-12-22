@@ -61,6 +61,8 @@ body {
   height: 100dvh;
 }
 
+.header .model-pill option { color: #14171c; background: #ffffff; font-size: 16px; }
+
 /* ---------- Top bar ---------- */
 .header {
   flex-shrink: 0;
