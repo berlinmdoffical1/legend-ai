@@ -39,7 +39,7 @@ export function Header({ model, onModelChange, theme, onToggleTheme, onClear, ca
         >
           {MODELS.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.label}
+              {"Model: "}{m.label}
             </option>
           ))}
         </select>
