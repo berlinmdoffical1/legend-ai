@@ -743,3 +743,32 @@ body {
     scroll-behavior: auto;
   }
 }
+
+
+/* Model switcher: big, obvious button (was hidden on phones, arrowless on desktop). */
+.header .model-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 10px 42px 10px 16px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  background-color: var(--accent-soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.header .model-pill:hover { border-color: var(--accent); filter: brightness(1.15); }
+@media (max-width: 620px) {
+  .header { flex-wrap: wrap; padding: 10px 14px; row-gap: 8px; }
+  .brand-sub { display: none; }
+  .topbar-actions { order: 3; flex: 1 1 100%; }
+  .header .model-pill { display: block; flex: 1 1 auto; width: 100%; min-height: 52px; font-size: 17px; text-align: left; }
+  .icon-btn { width: 44px; height: 44px; flex-shrink: 0; }
+}
