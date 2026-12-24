@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import type { Message as AIMessage } from "ai";
 import { Composer } from "./Composer";
-import { Header } from "./Header";
+import { Header } from "./Header";import { PremiumUI, usePremium } from "./premium";import { UpdateBanner } from "./update-banner";
 import { MessageList } from "./MessageList";
 import { DEFAULT_MODEL } from "@/lib/models";
 import { clearHistory, loadHistory, loadTheme, saveHistory, saveTheme } from "@/lib/storage";
@@ -44,7 +44,7 @@ function ChatSession({
   onClear,
   initialMessages,
 }: ChatSessionProps) {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(""); const premiumState = usePremium();
   const messagesRef = useRef<AIMessage[]>([]);
 
   // Set when the server had to move off the requested model because it was
@@ -101,11 +101,11 @@ function ChatSession({
   const submit = useCallback(
     (text?: string) => {
       const value = (text ?? input).trim();
-      if (!value || isLoading) return;
+      if (!value || isLoading) return; if (!premiumState.tryConsumeMessage()) return;
       setInput("");
       void append({ role: "user", content: value });
     },
-    [append, input, isLoading],
+    [append, input, isLoading, premiumState],
   );
 
   const handleClear = useCallback(() => {
@@ -115,7 +115,7 @@ function ChatSession({
 
   return (
     <>
-      <Header
+      <UpdateBanner /><Header premium={premiumState.premium} onPremium={() => premiumState.setPromoOpen(true)}
         model={model}
         onModelChange={onModelChange}
         theme={theme}
@@ -124,7 +124,7 @@ function ChatSession({
         canClear={messages.length > 0}
       />
 
-      <MessageList
+      <PremiumUI state={premiumState} /><MessageList
         messages={messages}
         isLoading={isLoading}
         error={error}
