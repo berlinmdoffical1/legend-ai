@@ -10,10 +10,10 @@ interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
   onClear: () => void;
-  canClear: boolean;
+  canClear: boolean; premium?: boolean; onPremium?: () => void;
 }
 
-export function Header({ model, onModelChange, theme, onToggleTheme, onClear, canClear }: HeaderProps) {
+export function Header({ model, onModelChange, theme, onToggleTheme, onClear, canClear, premium, onPremium }: HeaderProps) {
   return (
     <header className="header">
       <div className="brand">
@@ -26,7 +26,7 @@ export function Header({ model, onModelChange, theme, onToggleTheme, onClear, ca
         </div>
       </div>
 
-      <div className="topbar-actions">
+      <div className="topbar-actions">{premium ? (<span className="rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-black" title="Premium active — unlimited messages">★ Premium</span>) : (<button type="button" className="rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-black" onClick={onPremium} title="Premium unlock karein">Premium</button>)}
         <label className="sr-only" htmlFor="model-select">
           Model
         </label>
